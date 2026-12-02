@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#004598">
+  <meta name="description" content="Restar Solar 储能一体机控制台">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/restar-192.png?v=5">
+  <link rel="apple-touch-icon" href="./icons/restar-192.png?v=5">
+  <link rel="stylesheet" href="./styles.css?v=5">
+  <script src="./demo.js?v=1" defer></script>
+  <title>储能一体机演示 · Restar Solar</title>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-solar" viewBox="0 0 24 24"><path d="M4 9h16l2 11H2L4 9Zm4 0-1 11m9-11 1 11M3 14.5h18M9 23h6m-3-3v3M7 5a5 5 0 0 1 10 0M12 1v1M4 4l1 1m14 0 1-1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="m5 22 4-19h6l4 19M3 9l6-3h6l6 3H3Zm0 6 5-3h8l5 3H3Zm4 2 8 4m2-4-8 4M3 9v2m18-2v2M3 15v2m18-2v2"/></symbol>
+    <symbol id="i-ac" viewBox="0 0 24 24"><path d="M3 12c3.1-9.5 5.9-9.5 9 0s5.9 9.5 9 0"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 20V3m-3 3 3-3 3 3M12 16l5-4V8m-5 10-5-4v-3"/><rect x="16" y="6" width="3" height="3" rx=".5"/><circle cx="7" cy="10" r="1.5"/><circle cx="12" cy="21" r="1.5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="17" height="11" rx="2.5"/><path d="M22 10v4M6 10v4m3-4v4m3-4v4"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Zm3 2.5v-6"/><circle cx="12" cy="18" r="1"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M3 10a7 7 0 0 1 7-7h7l-3-3m3 3-3 3m7 8a7 7 0 0 1-7 7H7l3 3m-3-3 3-3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.1 15.7A8.7 8.7 0 0 1 8.3 3.9a9 9 0 1 0 11.8 11.8Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <div class="brand"><img src="./icons/restar-logo.webp" width="400" height="112" alt="Restar Solar"></div>
+      <button id="about-open" class="status-button" type="button" aria-haspopup="dialog">
+        <span class="status-dot"></span><span id="status-caption">演示数据</span> <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div><h1>储能一体机</h1><p>试试四种供电工况和 AC、USB 开关。</p></div>
+      <button class="action" id="loop" type="button" role="switch" aria-checked="true">
+        <svg class="icon" aria-hidden="true"><use href="#i-cycle"/></svg>
+        自动循环 <span class="toggle" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="dashboard">
+      <section class="panel flow-panel" aria-labelledby="flow-title">
+        <div class="panel-head">
+          <h2 id="flow-title">能量流向</h2>
+          <span class="phase" id="phase"><span class="status-dot"></span><span id="phase-name">光伏优先</span></span>
+        </div>
+
+        <div class="diagram" aria-label="能量流向图">
+          <svg class="wiring" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <path id="p-pv" d="M250 86 V104 Q250 112 260 112 H420 Q430 112 430 120 V144"/>
+              <path id="p-grid" d="M750 86 V104 Q750 112 740 112 H580 Q570 112 570 120 V144"/>
+              <path id="p-ac" d="M430 256 V277 Q430 285 420 285 H260 Q250 285 250 293 V316"/>
+              <path id="p-usb" d="M570 256 V277 Q570 285 580 285 H740 Q750 285 750 293 V316"/>
+            </defs>
+            <g id="wire-pv" class="wire solar">
+              <use class="wire-base" href="#p-pv"/><use class="pulse" href="#p-pv"/>
+            </g>
+            <g id="wire-grid" class="wire grid">
+              <use class="wire-base" href="#p-grid"/><use class="pulse" href="#p-grid"/>
+            </g>
+            <g id="wire-ac" class="wire output">
+              <use class="wire-base" href="#p-ac"/><use class="pulse" href="#p-ac"/>
+            </g>
+            <g id="wire-usb" class="wire output">
+              <use class="wire-base" href="#p-usb"/><use class="pulse" href="#p-usb"/>
+            </g>
+          </svg>
+          <div class="node node-pv solar">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-solar"/></svg></span>
+            <div><div class="node-label">光伏输入</div><div class="reading"><strong id="pv">620</strong> <span>W</span></div></div>
+          </div>
+          <div class="node node-grid grid">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+            <div><div class="node-label">市电输入</div><div class="reading"><strong id="grid">0</strong> <span>W</span></div></div>
+          </div>
+
+          <div class="battery">
+            <div class="battery-text">
+              <span class="battery-label">电池电量</span>
+              <strong id="soc">78<span>%</span></strong>
+            </div>
+            <div class="battery-right">
+              <div class="battery-bar" id="battery-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span id="battery-state">充电中</span>
+            </div>
+          </div>
+          <div class="node node-ac output">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-ac"/></svg></span>
+            <div><div class="node-label">交流输出</div><div class="reading"><strong id="ac">286</strong> <span>W</span></div></div>
+          </div>
+          <div class="node node-usb output">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-usb"/></svg></span>
+            <div><div class="node-label">USB 输出</div><div class="reading"><strong id="usb">28</strong> <span>W</span></div></div>
+          </div>
+        </div>
+
+        <div class="scenario-area" id="scenario-area">
+          <div class="scenario-head"><h3>演示工况</h3><span id="cycle-status">每 8 秒切换</span></div>
+          <div class="scenarios" role="group" aria-label="演示工况">
+            <button class="scenario solar" type="button" data-scenario="0" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-solar"/></svg>光伏优先<span class="scenario-progress"></span></button>
+            <button class="scenario grid" type="button" data-scenario="1" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>市电补充<span class="scenario-progress"></span></button>
+            <button class="scenario output" type="button" data-scenario="2" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-battery"/></svg>电池供电<span class="scenario-progress"></span></button>
+            <button class="scenario" type="button" data-scenario="3" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>待机<span class="scenario-progress"></span></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rail" aria-label="设备状态与输出控制">
+        <section class="panel side-panel" aria-labelledby="power-title">
+          <div class="panel-head"><h2 id="power-title">功率趋势</h2><span class="fine-label">最近 60 秒</span></div>
+          <div class="power-summary">
+            <div><div class="legend"><span class="key key-in"></span>总输入</div><div class="reading"><strong id="total-in">620</strong> <span>W</span></div></div>
+            <div><div class="legend"><span class="key key-out"></span>总输出</div><div class="reading"><strong id="total-out">314</strong> <span>W</span></div></div>
+          </div>
+          <div class="chart">
+            <div class="plot">
+              <svg viewBox="0 0 240 100" preserveAspectRatio="none" role="img" id="trend" aria-label="最近 60 秒总输入与总输出功率趋势">
+                <defs><linearGradient id="chart-fill" x2="0%" y2="100%"><stop stop-color="#3479c8" stop-opacity=".23"/><stop offset="1" stop-color="#3479c8" stop-opacity=".01"/></linearGradient></defs>
+                <path class="chart-grid" d="M0 0H240M0 50H240M0 100H240"/>
+                <path id="chart-area" fill="url(#chart-fill)"/>
+                <path id="chart-input" class="chart-input"/>
+                <path id="chart-output" class="chart-output"/>
+              </svg>
+            </div>
+            <div class="chart-scale" aria-hidden="true"><span>800 W</span><span>400 W</span><span>0 W</span></div>
+          </div>
+          <div class="time-scale" aria-hidden="true"><span>60 秒前</span><span>现在</span></div>
+          <div class="temp"><span><svg class="icon" aria-hidden="true"><use href="#i-temp"/></svg> 电池温度</span><strong id="temp">33.1 °C</strong></div>
+        </section>
+
+        <section class="panel side-panel" aria-labelledby="controls-title">
+          <div class="panel-head"><h2 id="controls-title">输出控制</h2><span class="fine-label" id="control-mode">演示开关</span></div>
+          <button class="control" id="ac-switch" type="button" role="switch" aria-checked="true" aria-labelledby="ac-label">
+            <span class="tile-icon output"><svg class="icon" aria-hidden="true"><use href="#i-ac"/></svg></span>
+            <span class="control-copy"><strong id="ac-label">交流输出</strong><span id="ac-status">已开启</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+          <button class="control" id="usb-switch" type="button" role="switch" aria-checked="true" aria-labelledby="usb-label">
+            <span class="tile-icon output"><svg class="icon" aria-hidden="true"><use href="#i-usb"/></svg></span>
+            <span class="control-copy"><strong id="usb-label">USB 输出</strong><span id="usb-status">已开启</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+        </section>
+      </aside>
+    </div>
+
+    <footer><span>RESTAR SOLAR</span><span id="data-source">互动演示 · 模拟数据</span></footer>
+  </main>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="panel-head"><h2 id="about-title">演示模式</h2><form method="dialog"><button class="close" type="submit" aria-label="关闭" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <p>这是可操作的模拟演示。四种工况每 8 秒循环一次，也可以手动切换。交流和 USB 开关只影响演示读数。</p>
+    <p>在支持安装的浏览器中打开，可将控制台添加到手机主屏幕。</p>
+  </dialog>
+</body>
+</html>

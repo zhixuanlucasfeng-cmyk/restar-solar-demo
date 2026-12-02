@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Restar Solar 一体机演示",
+  "short_name": "Restar 演示",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#004598",
+  "icons": [
+    {
+      "src": "./icons/restar-192.png?v=5",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/restar-512.png?v=5",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
